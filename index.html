@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Safer Tomorrows: Your Path to Disaster Awareness</title>
+    <meta name="description" content="Building Safer Tomorrows: Your Path to Disaster Awareness is a comprehensive resource designed to help individuals understand natural hazards and prepare effectively for emergencies.">
+    <meta name="keywords" content="disaster preparedness, emergency planning, safety, survival, hazard awareness">
+    <meta name="author" content="Safer Tomorrows Initiative">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Building Safer Tomorrows: Disaster Preparedness Platform">
+    <meta property="og:description" content="Your comprehensive guide to emergency preparedness and hazard awareness.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://safer-tomorrows.org">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-ring"></div>
+        <div class="particles-container">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="loading-text">🔥 PREPARING SAFETY RESOURCES 🔥</div>
+        <div class="loading-progress">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="loading-stats">
+            <span class="stat" id="stat1">Loading Hazard Data...</span>
+            <span class="stat" id="stat2">Preparing Emergency Tools...</span>
+            <span class="stat" id="stat3">Initializing Safety Systems...</span>
+        </div>
+    </div>
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Emergency Warning Bar -->
+    <div class="emergency-bar" id="emergencyBar">
+        <div class="emergency-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>TEST EMERGENCY ALERT SYSTEM - This is a demonstration only</span>
+            <button class="emergency-close" onclick="closeEmergencyBar()">×</button>
+        </div>
+    </div>
+
+    <!-- Quick Access Toolbar -->
+    <div class="quick-toolbar">
+        <button class="quick-btn" onclick="showEmergencyQuickGuide()" title="Emergency Quick Guide">
+            <i class="fas fa-life-ring"></i>
+        </button>
+        <button class="quick-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="quick-btn" onclick="showLocationStatus()" title="Check Location Safety">
+            <i class="fas fa-map-marker-alt"></i>
+        </button>
+        <button class="quick-btn" onclick="speakSafetyTips()" title="Audio Safety Tips">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header" id="mainHeader">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff2e2e"/>
+                            <stop offset="100%" style="stop-color:#ff6b6b"/>
+                        </linearGradient>
+                        <radialGradient id="logoGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#ff2e2e; stop-opacity:0.8"/>
+                            <stop offset="100%" style="stop-color:#ff2e2e; stop-opacity:0"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="url(#logoGlow)" opacity="0.3"/>
+                    <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#logoGradient)" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="url(#logoGradient)" stroke-width="1.5" opacity="0.6"/>
+                    <path d="M35,50 L50,35 L65,50 L50,65 Z" fill="url(#logoGradient)" opacity="0.3"/>
+                    <circle cx="50" cy="50" r="8" fill="url(#logoGradient)"/>
+                </svg>
+            </div>
+            <h1 class="brand-name">Safer Tomorrows</h1>
+            <p class="tagline">Your Path to Disaster Awareness</p>
+            <p class="abstract">Building Safer Tomorrows is a comprehensive platform designed to help individuals understand modern natural hazards and prepare effectively. Stay informed, stay ready, and build safer futures with our interactive tools and resources.</p>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="usersOnline">2,847</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="alertsToday">12</span>
+                    <span class="stat-label">Alerts Today</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="resourcesCount">156</span>
+                    <span class="stat-label">Resources</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Main Navigation">
+            <div class="menu-grid" id="menuGrid">
+                <div class="menu-item initial-load" data-section="awareness" role="button" tabindex="0">
+                    <div class="menu-badge">🌋</div>
+                    <div class="menu-title">Hazards</div>
+                    <p class="menu-desc">Understand modern threats & risks</p>
+                    <div class="menu-progress" data-progress="85">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="menu-item initial-load" data-section="preparation" role="button" tabindex="0">
+                    <div class="menu-badge">🎒</div>
+                    <div class="menu-title">Prepare</div>
+                    <p class="menu-desc">Essential readiness steps & kits</p>
+                    <div class="menu-progress" data-progress="60">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="menu-item initial-load" data-section="alerts" role="button" tabindex="0">
+                    <div class="menu-badge">⚠️</div>
+                    <div class="menu-title">Alerts</div>
+                    <p class="menu-desc">Real-time warnings & notifications</p>
+                    <div class="menu-progress" data-progress="95">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="menu-item initial-load" data-section="tools" role="button" tabindex="0">
+                    <div class="menu-badge">🛠️</div>
+                    <div class="menu-title">Tools</div>
+                    <p class="menu-desc">Interactive emergency resources</p>
+                    <div class="menu-progress" data-progress="75">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="menu-item initial-load" data-section="guides" role="button" tabindex="0">
+                    <div class="menu-badge">📚</div>
+                    <div class="menu-title">Guides</div>
+                    <p class="menu-desc">Step-by-step survival instructions</p>
+                    <div class="menu-progress" data-progress="90">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="menu-item initial-load" data-section="contact" role="button" tabindex="0">
+                    <div class="menu-badge">📞</div>
+                    <div class="menu-title">Contact</div>
+                    <p class="menu-desc">Get help & emergency support</p>
+                    <div class="menu-progress" data-progress="100">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search for safety resources, guides, or tools..." aria-label="Search safety resources">
+                    <button class="search-btn" onclick="performSearch()">Search</button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="contentArea">
+            <!-- Awareness Section -->
+            <section class="content-section" id="awareness" aria-labelledby="awarenessTitle">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#smallLogoGrad1)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad1)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>SAFER TOMORROWS</h3>
+                        <p>Hazard Awareness Center</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()" aria-label="Return to main menu">
+                    <i class="fas fa-arrow-left"></i> Back to Safety Hub
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title" id="awarenessTitle">Natural Hazards Intelligence</h2>
+                    <p class="section-subtitle">Understand, Assess, and Prepare for Modern Threats</p>
+                </div>
+
+                <!-- Hazard Dashboard -->
+                <div class="dashboard">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-map-marked-alt"></i> Regional Risk Assessment</h3>
+                        <div class="risk-map" id="riskMap">
+                            <div class="map-region" data-risk="high" style="top: 30%; left: 20%;" title="High Earthquake Risk Zone">
+                                <div class="risk-marker"></div>
+                                <div class="risk-tooltip">Earthquake Zone</div>
+                            </div>
+                            <div class="map-region" data-risk="medium" style="top: 50%; left: 60%;" title="Medium Flood Risk Zone">
+                                <div class="risk-marker"></div>
+                                <div class="risk-tooltip">Flood Zone</div>
+                            </div>
+                            <div class="map-region" data-risk="high" style="top: 70%; left: 40%;" title="High Wildfire Risk Zone">
+                                <div class="risk-marker"></div>
+                                <div class="risk-tooltip">Wildfire Zone</div>
+                            </div>
+                        </div>
+                        <div class="risk-legend">
+                            <span class="legend-item high"><i class="fas fa-circle"></i> High Risk</span>
+                            <span class="legend-item medium"><i class="fas fa-circle"></i> Medium Risk</span>
+                            <span class="legend-item low"><i class="fas fa-circle"></i> Low Risk</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-line"></i> Threat Level Monitor</h3>
+                        <div class="threat-meter">
+                            <div class="meter-scale">
+                                <div class="meter-fill" id="threatLevelFill" style="width: 65%"></div>
+                            </div>
+                            <div class="meter-labels">
+                                <span>Low</span>
+                                <span>Moderate</span>
+                                <span>High</span>
+                                <span>Severe</span>
+                            </div>
+                        </div>
+                        <div class="threat-info">
+                            <p><i class="fas fa-info-circle"></i> Current Threat Level: <strong class="threat-high">High</strong></p>
+                            <p class="threat-update">Updated: Just now | Next update in: <span id="updateCountdown">59:30</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hazards-grid">
+                    <div class="hazard-card" data-risk="high">
+                        <div class="hazard-icon">🌋</div>
+                        <div class="hazard-badge high">HIGH RISK</div>
+                        <h3>Earthquakes</h3>
+                        <p>Sudden ground shaking caused by tectonic movements. Can occur without warning and cause significant structural damage.</p>
+                        <div class="hazard-stats">
+                            <div class="stat">
+                                <span class="stat-value">8.2</span>
+                                <span class="stat-label">Max Magnitude</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">30s</span>
+                                <span class="stat-label">Avg Duration</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">85%</span>
+                                <span class="stat-label">Preparation Rate</span>
+                            </div>
+                        </div>
+                        <ul class="hazard-facts">
+                            <li><i class="fas fa-check-circle"></i> Drop, Cover, and Hold On protocol</li>
+                            <li><i class="fas fa-check-circle"></i> Secure heavy furniture and appliances</li>
+                            <li><i class="fas fa-check-circle"></i> Have 72-hour emergency supplies ready</li>
+                            <li><i class="fas fa-check-circle"></i> Know evacuation routes and meeting points</li>
+                        </ul>
+                        <button class="hazard-btn" onclick="showHazardDetail('earthquake')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                    
+                    <div class="hazard-card" data-risk="medium">
+                        <div class="hazard-icon">🌀</div>
+                        <div class="hazard-badge medium">MEDIUM RISK</div>
+                        <h3>Typhoons & Hurricanes</h3>
+                        <p>Powerful tropical cyclones with sustained winds exceeding 74 mph, causing storm surges, floods, and landslides.</p>
+                        <div class="hazard-stats">
+                            <div class="stat">
+                                <span class="stat-value">180+</span>
+                                <span class="stat-label">Max Winds (mph)</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Category Scale</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">60%</span>
+                                <span class="stat-label">Preparation Rate</span>
+                            </div>
+                        </div>
+                        <ul class="hazard-facts">
+                            <li><i class="fas fa-check-circle"></i> Monitor weather updates regularly</li>
+                            <li><i class="fas fa-check-circle"></i> Secure outdoor items and windows</li>
+                            <li><i class="fas fa-check-circle"></i> Prepare evacuation plan and routes</li>
+                            <li><i class="fas fa-check-circle"></i> Stock up on supplies for 7+ days</li>
+                        </ul>
+                        <button class="hazard-btn" onclick="showHazardDetail('typhoon')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                    
+                    <div class="hazard-card" data-risk="high">
+                        <div class="hazard-icon">🔥</div>
+                        <div class="hazard-badge high">HIGH RISK</div>
+                        <h3>Wildfires</h3>
+                        <p>Rapidly spreading fires in vegetation areas, often worsened by dry conditions, high temperatures, and strong winds.</p>
+                        <div class="hazard-stats">
+                            <div class="stat">
+                                <span class="stat-value">50+</span>
+                                <span class="stat-label">Miles/Day Spread</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">2000°F</span>
+                                <span class="stat-label">Max Temperature</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">70%</span>
+                                <span class="stat-label">Preparation Rate</span>
+                            </div>
+                        </div>
+                        <ul class="hazard-facts">
+                            <li><i class="fas fa-check-circle"></i> Create defensible space around property</li>
+                            <li><i class="fas fa-check-circle"></i> Prepare go-bags for immediate evacuation</li>
+                            <li><i class="fas fa-check-circle"></i> Know multiple evacuation routes</li>
+                            <li><i class="fas fa-check-circle"></i> Install ember-resistant vents</li>
+                        </ul>
+                        <button class="hazard-btn" onclick="showHazardDetail('wildfire')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                    
+                    <div class="hazard-card" data-risk="medium">
+                        <div class="hazard-icon">🌊</div>
+                        <div class="hazard-badge medium">MEDIUM RISK</div>
+                        <h3>Floods & Tsunamis</h3>
+                        <p>Overflow of water onto normally dry land, caused by heavy rainfall, storms, dam failures, or seismic activity.</p>
+                        <div class="hazard-stats">
+                            <div class="stat">
+                                <span class="stat-value">30+</span>
+                                <span class="stat-label">Feet Depth</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">500</span>
+                                <span class="stat-label">Miles/Hour (Tsunami)</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">55%</span>
+                                <span class="stat-label">Preparation Rate</span>
+                            </div>
+                        </div>
+                        <ul class="hazard-facts">
+                            <li><i class="fas fa-check-circle"></i> Avoid walking or driving through flood waters</li>
+                            <li><i class="fas fa-check-circle"></i> Move to higher ground immediately</li>
+                            <li><i class="fas fa-check-circle"></i> Turn off utilities at main switches</li>
+                            <li><i class="fas fa-check-circle"></i> Stay informed about water levels</li>
+                        </ul>
+                        <button class="hazard-btn" onclick="showHazardDetail('flood')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Interactive Hazard Quiz -->
+                <div class="quiz-container">
+                    <h3><i class="fas fa-brain"></i> Hazard Knowledge Quiz</h3>
+                    <div class="quiz-question" id="quizQuestion">
+                        <p>What is the FIRST thing you should do during an earthquake?</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="checkQuizAnswer(0, this)">Run outside immediately</button>
+                            <button class="quiz-option" onclick="checkQuizAnswer(1, this)">Drop, Cover, and Hold On</button>
+                            <button class="quiz-option" onclick="checkQuizAnswer(2, this)">Call emergency services</button>
+                            <button class="quiz-option" onclick="checkQuizAnswer(3, this)">Grab your emergency kit</button>
+                        </div>
+                    </div>
+                    <div class="quiz-results" id="quizResults">
+                        <p>Score: <span id="quizScore">0</span>/5</p>
+                        <button class="quiz-reset" onclick="resetQuiz()">Try Again</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preparation Section -->
+            <section class="content-section" id="preparation" aria-labelledby="preparationTitle">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#smallLogoGrad2)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad2)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>SAFER TOMORROWS</h3>
+                        <p>Preparation Command Center</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()" aria-label="Return to main menu">
+                    <i class="fas fa-arrow-left"></i> Back to Safety Hub
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title" id="preparationTitle">Emergency Preparedness System</h2>
+                    <p class="section-subtitle">Build Your Personalized Safety Plan</p>
+                </div>
+
+                <!-- Preparation Progress Tracker -->
+                <div class="preparation-tracker">
+                    <h3><i class="fas fa-tasks"></i> Your Preparedness Progress</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar-large">
+                            <div class="progress-fill-large" id="prepProgressFill" style="width: 35%"></div>
+                        </div>
+                        <div class="progress-text">35% Complete</div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Emergency Contacts</span>
+                        </div>
+                        <div class="progress-step active">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Emergency Kit</span>
+                        </div>
+                        <div class="progress-step">
+                            <i class="fas fa-home"></i>
+                            <span>Home Safety</span>
+                        </div>
+                        <div class="progress-step">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Communication Plan</span>
+                        </div>
+                        <div class="progress-step">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Documents Secure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preparation-steps">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-badge essential">ESSENTIAL</div>
+                        <h3>Emergency Kit Builder</h3>
+                        <p>Build your personalized 72-hour emergency kit with essential supplies:</p>
+                        
+                        <div class="kit-builder">
+                            <div class="kit-category">
+                                <h4><i class="fas fa-tint"></i> Water & Hydration</h4>
+                                <div class="kit-items">
+                                    <label class="kit-item">
+                                        <input type="checkbox" checked>
+                                        <span>1 gallon/person/day (3-day supply)</span>
+                                    </label>
+                                    <label class="kit-item">
+                                        <input type="checkbox">
+                                        <span>Water purification tablets</span>
+                                    </label>
+                                    <label class="kit-item">
+                                        <input type="checkbox" checked>
+                                        <span>Portable water filter</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="kit-category">
+                                <h4><i class="fas fa-utensils"></i> Food & Nutrition</h4>
+                                <div class="kit-items">
+                                    <label class="kit-item">
+                                        <input type="checkbox" checked>
+                                        <span>Non-perishable food (3-day supply)</span>
+                                    </label>
+                                    <label class="kit-item">
+                                        <input type="checkbox">
+                                        <span>Manual can opener</span>
+                                    </label>
+                                    <label class="kit-item">
+                                        <input type="checkbox">
+                                        <span>High-energy snacks</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button class="kit-save-btn" onclick="saveKitConfiguration()">
+                                <i class="fas fa-save"></i> Save Kit Configuration
+                            </button>
+                        </div>
+                        
+                        <div class="kit-summary">
+                            <h4>Kit Summary:</h4>
+                            <p>Items Collected: <strong id="kitItemsCollected">8</strong>/24</p>
+                            <p>Estimated Cost: <strong>$245</strong></p>
+                            <p>Weight: <strong>28 lbs</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-badge critical">CRITICAL</div>
+                        <h3>Family Emergency Plan</h3>
+                        <p>Create and practice your comprehensive family emergency plan:</p>
+                        
+                        <div class="family-plan-form">
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Primary Meeting Point</label>
+                                <input type="text" placeholder="e.g., Local community center" id="meetingPoint1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Secondary Meeting Point</label>
+                                <input type="text" placeholder="e.g., Relative's house outside area" id="meetingPoint2">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-phone-alt"></i> Out-of-State Contact</label>
+                                <input type="tel" placeholder="(555) 123-4567" id="outOfStateContact">
+                            </div>
+                            
+                            <div class="family-members">
+                                <h4>Family Members</h4>
+                                <div class="member-list" id="memberList">
+                                    <!-- Members will be added here -->
+                                </div>
+                                <button class="add-member-btn" onclick="addFamilyMember()">
+                                    <i class="fas fa-plus"></i> Add Family Member
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button class="plan-save-btn" onclick="saveFamilyPlan()">
+                            <i class="fas fa-file-download"></i> Download Family Plan PDF
+                        </button>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-badge important">IMPORTANT</div>
+                        <h3>Home Safety Assessment</h3>
+                        <p>Secure your home against disasters with this interactive assessment:</p>
+                        
+                        <div class="home-assessment">
+                            <div class="assessment-item">
+                                <h4><i class="fas fa-couch"></i> Furniture Security</h4>
+                                <div class="assessment-controls">
+                                    <button class="assessment-btn secured" onclick="toggleAssessment(this)">
+                                        <i class="fas fa-check"></i> Secured
+                                    </button>
+                                    <button class="assessment-btn" onclick="toggleAssessment(this)">
+                                        <i class="fas fa-times"></i> Needs Work
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-item">
+                                <h4><i class="fas fa-fire-extinguisher"></i> Fire Safety</h4>
+                                <div class="assessment-controls">
+                                    <button class="assessment-btn" onclick="toggleAssessment(this)">
+                                        <i class="fas fa-check"></i> Complete
+                                    </button>
+                                    <button class="assessment-btn needs-work" onclick="toggleAssessment(this)">
+                                        <i class="fas fa-times"></i> Incomplete
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-item">
+                                <h4><i class="fas fa-plug"></i> Utility Knowledge</h4>
+                                <div class="assessment-controls">
+                                    <button class="assessment-btn" onclick="toggleAssessment(this)">
+                                        <i class="fas fa-check"></i> Knowledgeable
+                                    </button>
+                                    <button class="assessment-btn" onclick="toggleAssessment(this)">
+                                        <i class="fas fa-times"></i> Need Training
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-score">
+                            <h4>Safety Score: <span class="score-value" id="safetyScore">65</span>/100</h4>
+                            <div class="score-meter">
+                                <div class="score-fill" id="scoreFill" style="width: 65%"></div>
+                            </div>
+                            <p class="score-feedback" id="scoreFeedback">Moderate safety level - Some improvements needed</p>
+                        </div>
+                        
+                        <button class="assessment-guide-btn" onclick="showHomeSafetyGuide()">
+                            <i class="fas fa-book"></i> View Home Safety Guide
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Emergency Drill Scheduler -->
+                <div class="drill-scheduler">
+                    <h3><i class="fas fa-calendar-alt"></i> Schedule Emergency Drills</h3>
+                    <div class="drill-calendar" id="drillCalendar">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                    <div class="drill-types">
+                        <h4>Recommended Drills:</h4>
+                        <div class="drill-list">
+                            <div class="drill-item" onclick="scheduleDrill('evacuation')">
+                                <i class="fas fa-running"></i>
+                                <span>Evacuation Drill</span>
+                                <small>Every 3 months</small>
+                            </div>
+                            <div class="drill-item" onclick="scheduleDrill('earthquake')">
+                                <i class="fas fa-home"></i>
+                                <span>Earthquake Drill</span>
+                                <small>Every 6 months</small>
+                            </div>
+                            <div class="drill-item" onclick="scheduleDrill('fire')">
+                                <i class="fas fa-fire"></i>
+                                <span>Fire Drill</span>
+                                <small>Every month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts Section -->
+            <section class="content-section" id="alerts" aria-labelledby="alertsTitle">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#smallLogoGrad3)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad3)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>SAFER TOMORROWS</h3>
+                        <p>Alert & Notification Center</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()" aria-label="Return to main menu">
+                    <i class="fas fa-arrow-left"></i> Back to Safety Hub
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title" id="alertsTitle">Real-Time Emergency Alert System</h2>
+                    <p class="section-subtitle">Stay Informed with Live Updates and Critical Warnings</p>
+                </div>
+
+                <!-- Live Alert Feed -->
+                <div class="live-alert-feed">
+                    <h3><i class="fas fa-broadcast-tower"></i> Live Alert Feed</h3>
+                    <div class="alert-feed-container" id="alertFeed">
+                        <div class="alert-item critical">
+                            <div class="alert-icon">🚨</div>
+                            <div class="alert-content">
+                                <h4>CRITICAL: Severe Thunderstorm Warning</h4>
+                                <p>Issued for your area until 18:00. Potential for damaging winds and hail.</p>
+                                <div class="alert-meta">
+                                    <span><i class="fas fa-clock"></i> 5 minutes ago</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> Your Location</span>
+                                </div>
+                            </div>
+                            <button class="alert-action" onclick="acknowledgeAlert(this)">ACK</button>
+                        </div>
+                        
+                        <div class="alert-item warning">
+                            <div class="alert-icon">⚠️</div>
+                            <div class="alert-content">
+                                <h4>WARNING: High Fire Danger</h4>
+                                <p>Extreme fire weather conditions through tomorrow. No outdoor burning.</p>
+                                <div class="alert-meta">
+                                    <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> Regional</span>
+                                </div>
+                            </div>
+                            <button class="alert-action" onclick="acknowledgeAlert(this)">ACK</button>
+                        </div>
+                        
+                        <div class="alert-item info">
+                            <div class="alert-icon">ℹ️</div>
+                            <div class="alert-content">
+                                <h4>INFO: Emergency Drill Scheduled</h4>
+                                <p>Community emergency drill scheduled for Saturday at 10:00 AM.</p>
+                                <div class="alert-meta">
+                                    <span><i class="fas fa-clock"></i> 1 day ago</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> Community</span>
+                                </div>
+                            </div>
+                            <button class="alert-action" onclick="acknowledgeAlert(this)">ACK</button>
+                        </div>
+                    </div>
+                    <div class="alert-controls">
+                        <button class="alert-refresh" onclick="refreshAlerts()">
+                            <i class="fas fa-sync-alt"></i> Refresh Alerts
+                        </button>
+                        <button class="alert-test" onclick="testAlertSystem()">
+                            <i class="fas fa-bell"></i> Test Alert System
+                        </button>
+                        <button class="alert-settings" onclick="showAlertSettings()">
+                            <i class="fas fa-cog"></i> Alert Settings
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alerts-container">
+                    <div class="alert-level critical">
+                        <div class="alert-level-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>🚨 Critical Alert</h3>
+                        <p>Immediate action required. Evacuate if directed. Life-threatening conditions.</p>
+                        <div class="alert-actions">
+                            <button class="alert-btn" onclick="showCriticalProcedures()">View Procedures</button>
+                            <button class="alert-btn secondary" onclick="simulateCriticalAlert()">Test Alert</button>
+                        </div>
+                    </div>
+                    <div class="alert-level warning">
+                        <div class="alert-level-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <h3>⚠️ Warning Alert</h3>
+                        <p>Prepare to take action. Monitor updates closely. Hazard likely.</p>
+                        <div class="alert-actions">
+                            <button class="alert-btn" onclick="showWarningProcedures()">View Procedures</button>
+                            <button class="alert-btn secondary" onclick="simulateWarningAlert()">Test Alert</button>
+                        </div>
+                    </div>
+                    <div class="alert-level watch">
+                        <div class="alert-level-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>👁️ Watch Alert</h3>
+                        <p>Conditions are favorable for hazards. Be prepared to act.</p>
+                        <div class="alert-actions">
+                            <button class="alert-btn" onclick="showWatchProcedures()">View Procedures</button>
+                            <button class="alert-btn secondary" onclick="simulateWatchAlert()">Test Alert</button>
+                        </div>
+                    </div>
+                    <div class="alert-level info">
+                        <div class="alert-level-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <h3>ℹ️ Information Alert</h3>
+                        <p>General safety information and updates. Stay informed.</p>
+                        <div class="alert-actions">
+                            <button class="alert-btn" onclick="showInfoBulletins()">View Bulletins</button>
+                            <button class="alert-btn secondary" onclick="simulateInfoAlert()">Test Alert</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Subscription Manager -->
+                <div class="subscription-manager">
+                    <h3><i class="fas fa-bell"></i> Alert Subscription Manager</h3>
+                    <div class="subscription-grid">
+                        <div class="subscription-option">
+                            <h4><i class="fas fa-sms"></i> SMS Alerts</h4>
+                            <p>Receive critical alerts via text message</p>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="subscription-option">
+                            <h4><i class="fas fa-envelope"></i> Email Alerts</h4>
+                            <p>Detailed alerts and updates via email</p>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="subscription-option">
+                            <h4><i class="fas fa-mobile-alt"></i> Push Notifications</h4>
+                            <p>Instant alerts on your mobile device</p>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="subscription-option">
+                            <h4><i class="fas fa-broadcast-tower"></i> Siren Alerts</h4>
+                            <p>Community warning siren tests</p>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subscribe-form">
+                    <h3>Get Personalized Emergency Alerts</h3>
+                    <p>Subscribe to receive real-time disaster warnings tailored to your location</p>
+                    <form id="alertForm">
+                        <div class="form-row">
+                            <input type="email" placeholder="Your Email Address" required aria-label="Email address for alerts">
+                            <input type="tel" placeholder="Your Phone Number" required aria-label="Phone number for alerts">
+                        </div>
+                        <div class="form-row">
+                            <input type="text" placeholder="Your Zip Code" required aria-label="Zip code for location-based alerts">
+                            <select aria-label="Alert frequency preference">
+                                <option>Real-time Alerts</option>
+                                <option>Daily Digest</option>
+                                <option>Critical Only</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-shield-alt"></i> Activate Emergency Alerts
+                        </button>
+                        <p class="privacy-note">
+                            <i class="fas fa-lock"></i> Your information is secure and will only be used for emergency notifications.
+                        </p>
+                    </form>
+                </div>
+                
+                <!-- Historical Alert Archive -->
+                <div class="alert-archive">
+                    <h3><i class="fas fa-archive"></i> Historical Alert Archive</h3>
+                    <div class="archive-controls">
+                        <select id="archiveFilter">
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last 6 Months</option>
+                            <option>Last Year</option>
+                        </select>
+                        <input type="text" placeholder="Search alerts..." id="archiveSearch">
+                    </div>
+                    <div class="archive-list" id="archiveList">
+                        <!-- Archive items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tools Section -->
+            <section class="content-section" id="tools" aria-labelledby="toolsTitle">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGradTools" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#smallLogoGradTools)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGradTools)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>SAFER TOMORROWS</h3>
+                        <p>Emergency Tools Hub</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()" aria-label="Return to main menu">
+                    <i class="fas fa-arrow-left"></i> Back to Safety Hub
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title" id="toolsTitle">Emergency Tools & Resources</h2>
+                    <p class="section-subtitle">Interactive Tools for Survival and Preparedness</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="openTool('checklist')" role="button" tabindex="0">
+                        <div class="tool-icon">✅</div>
+                        <div class="tool-badge interactive">INTERACTIVE</div>
+                        <h3>Emergency Checklist</h3>
+                        <p>Interactive checklist for emergency supplies and preparations with progress tracking</p>
+                        <div class="tool-stats">
+                            <span><i class="fas fa-users"></i> 2.4k uses today</span>
+                            <span><i class="fas fa-star"></i> 4.8/5 rating</span>
+                        </div>
+                    </div>
+                    <div class="tool-card" onclick="openTool('siren')" role="button" tabindex="0">
+                        <div class="tool-icon">🚨</div>
+                        <div class="tool-badge audio">AUDIO</div>
+                        <h3>Emergency Siren</h3>
+                        <p>Test emergency alert sounds and learn their meanings with audio examples</p>
+                        <div class="tool-stats">
+                            <span><i class="fas fa-volume-up"></i> Sound enabled</span>
+                            <span><i class="fas fa-star"></i> 4.6/5 rating</span>
+                        </div>
+                    </div>
+                    <div class="tool-card" onclick="openTool('compass')" role="button" tabindex="0">
+                        <div class="tool-icon">🧭</div>
+                        <div class="tool-badge educational">EDUCATIONAL</div>
+                        <h3>Navigation Guide</h3>
+                        <p>Learn basic navigation without technology using stars, sun, and natural signs</p>
+                        <div class="tool-stats">
+                            <span><i class="fas fa-graduation-cap"></i> Learning module</span>
+                            <span><i class="fas fa-star"></i> 4.9/5 rating</span>
+                        </div>
+                    </div>
+                    <div class="tool-card" onclick="openTool('calculator')" role="button" tabindex="0">
+                        <div class="tool-icon">🧮</div>
+                        <div class="tool-badge calculator">CALCULATOR</div>
+                        <h3>Emergency Calculator</h3>
+                        <p>Calculate water, food, and medical supply needs for any emergency duration</p>
+                        <div class="tool-stats">
+                            <span><i class="fas fa-calculator"></i> Smart calculator</span>
+                            <span><i class="fas fa-star"></i> 4.7/5 rating</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Simulator -->
+                <div class="simulator-container">
+                    <h3><i class="fas fa-vr-cardboard"></i> Emergency Scenario Simulator</h3>
+                    <p class="simulator-description">Practice your emergency response skills in realistic simulated scenarios</p>
+                    
+                    <div class="simulator-controls">
+                        <div class="scenario-selector">
+                            <label for="scenarioSelect"><i class="fas fa-list-ul"></i> Select Scenario:</label>
+                            <select id="scenarioSelect" onchange="changeScenario(this.value)">
+                                <option value="earthquake">🌋 Earthquake Response</option>
+                                <option value="flood">🌊 Flash Flood Emergency</option>
+                                <option value="fire">🔥 Wildfire Evacuation</option>
+                                <option value="storm">⛈️ Severe Storm Survival</option>
+                                <option value="power">💡 Extended Power Outage</option>
+                            </select>
+                        </div>
+                        
+                        <div class="difficulty-selector">
+                            <label><i class="fas fa-chart-line"></i> Difficulty Level:</label>
+                            <div class="difficulty-buttons">
+                                <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                                <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                                <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                            </div>
+                        </div>
+                        
+                        <div class="simulator-buttons">
+                            <button onclick="startSimulation()" class="simulator-btn start">
+                                <i class="fas fa-play"></i> Start Simulation
+                            </button>
+                            <button onclick="pauseSimulation()" class="simulator-btn pause" disabled>
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button onclick="resetSimulation()" class="simulator-btn reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                            <button onclick="saveSimulationProgress()" class="simulator-btn save">
+                                <i class="fas fa-save"></i> Save Progress
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="simulator-display" id="simulatorDisplay">
+                        <div class="simulator-header">
+                            <h4>🌋 EARTHQUAKE RESPONSE SIMULATION</h4>
+                            <div class="simulator-stats">
+                                <span>Time: <strong id="simTime">00:00</strong></span>
+                                <span>Score: <strong id="simScore">0</strong></span>
+                                <span>Lives: <strong id="simLives">3</strong></span>
+                            </div>
+                        </div>
+                        <div class="simulator-content">
+                            <div class="scenario-description">
+                                <p><strong>Scenario:</strong> A 7.2 magnitude earthquake has struck your area. The ground is shaking violently. What do you do?</p>
+                            </div>
+                            <div class="decision-points">
+                                <h5>Decision Points:</h5>
+                                <div class="decisions">
+                                    <button class="decision-btn" onclick="makeDecision('drop')">
+                                        A. Drop, Cover, and Hold On
+                                    </button>
+                                    <button class="decision-btn" onclick="makeDecision('run')">
+                                        B. Run outside immediately
+                                    </button>
+                                    <button class="decision-btn" onclick="makeDecision('call')">
+                                        C. Call emergency services
+                                    </button>
+                                    <button class="decision-btn" onclick="makeDecision('kit')">
+                                        D. Grab your emergency kit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="feedback-area" id="simFeedback">
+                                <p>Select an option to begin the simulation...</p>
+                            </div>
+                        </div>
+                        <div class="simulator-progress">
+                            <div class="progress-label">Simulation Progress:</div>
+                            <div class="progress-bar-sim">
+                                <div class="progress-fill-sim" id="simProgressFill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percent" id="simProgressPercent">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="simulator-tips">
+                        <h5><i class="fas fa-lightbulb"></i> Simulation Tips:</h5>
+                        <ul>
+                            <li>Read each scenario carefully before making decisions</li>
+                            <li>Consider real-world consequences of your choices</li>
+                            <li>Try different approaches to see various outcomes</li>
+                            <li>Review your score and feedback after each simulation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Survival Timer -->
+                <div class="timer-container">
+                    <h3><i class="fas fa-stopwatch"></i> Survival Timer & Resource Tracker</h3>
+                    <div class="timer-display" id="timerDisplay">00:00:00</div>
+                    <div class="timer-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Water Remaining</div>
+                            <div class="stat-value" id="waterStat">72%</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill water" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Food Supply</div>
+                            <div class="stat-value" id="foodStat">65%</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill food" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Battery Power</div>
+                            <div class="stat-value" id="batteryStat">40%</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill battery" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button onclick="startTimer()" class="timer-btn start">
+                            <i class="fas fa-play"></i> Start Survival Timer
+                        </button>
+                        <button onclick="pauseTimer()" class="timer-btn pause" disabled>
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button onclick="resetTimer()" class="timer-btn reset">
+                            <i class="fas fa-redo"></i> Reset All
+                        </button>
+                        <button onclick="logResourceUse()" class="timer-btn log">
+                            <i class="fas fa-utensils"></i> Log Resource Use
+                        </button>
+                    </div>
+                    <div class="timer-tips" id="timerTips">
+                        <p><i class="fas fa-info-circle"></i> Use this timer to track emergency duration and resource consumption. Start when emergency begins.</p>
+                        <div class="timeline-markers">
+                            <div class="marker" data-time="1">
+                                <div class="marker-dot"></div>
+                                <span>1 Hour: Check water</span>
+                            </div>
+                            <div class="marker" data-time="6">
+                                <div class="marker-dot"></div>
+                                <span>6 Hours: Signal for help</span>
+                            </div>
+                            <div class="marker" data-time="24">
+                                <div class="marker-dot"></div>
+                                <span>24 Hours: Ration food</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Tools -->
+                <div class="additional-tools">
+                    <h3><i class="fas fa-tools"></i> Additional Emergency Tools</h3>
+                    <div class="tools-list">
+                        <div class="mini-tool" onclick="openTool('firstaid')">
+                            <i class="fas fa-first-aid"></i>
+                            <span>First Aid Guide</span>
+                        </div>
+                        <div class="mini-tool" onclick="openTool('radio')">
+                            <i class="fas fa-broadcast-tower"></i>
+                            <span>Emergency Frequencies</span>
+                        </div>
+                        <div class="mini-tool" onclick="openTool('shelter')">
+                            <i class="fas fa-campground"></i>
+                            <span>Shelter Building</span>
+                        </div>
+                        <div class="mini-tool" onclick="openTool('signaling')">
+                            <i class="fas fa-signal"></i>
+                            <span>Signaling Methods</span>
+                        </div>
+                        <div class="mini-tool" onclick="openTool('weather')">
+                            <i class="fas fa-cloud-sun"></i>
+                            <span>Weather Prediction</span>
+                        </div>
+                        <div class="mini-tool" onclick="openTool('psychology')">
+                            <i class="fas fa-brain"></i>
+                            <span>Survival Psychology</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guides Section -->
+            <section class="content-section" id="guides" aria-labelledby="guidesTitle">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGradGuides" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#smallLogoGradGuides)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGradGuides)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>SAFER TOMORROWS</h3>
+                        <p>Survival Guides Library</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()" aria-label="Return to main menu">
+                    <i class="fas fa-arrow-left"></i> Back to Safety Hub
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title" id="guidesTitle">Comprehensive Survival Guides</h2>
+                    <p class="section-subtitle">Step-by-Step Instructions for Every Emergency Scenario</p>
+                </div>
+
+                <!-- Guide Categories -->
+                <div class="guide-categories">
+                    <div class="category-card active" data-category="basic" onclick="filterGuides('basic')">
+                        <i class="fas fa-book"></i>
+                        <h4>Basic Survival</h4>
+                        <p>Essential skills for any emergency</p>
+                    </div>
+                    <div class="category-card" data-category="medical" onclick="filterGuides('medical')">
+                        <i class="fas fa-first-aid"></i>
+                        <h4>Medical Emergency</h4>
+                        <p>First aid and medical procedures</p>
+                    </div>
+                    <div class="category-card" data-category="environment" onclick="filterGuides('environment')">
+                        <i class="fas fa-mountain"></i>
+                        <h4>Environmental</h4>
+                        <p>Weather and natural disasters</p>
+                    </div>
+                    <div class="category-card" data-category="urban" onclick="filterGuides('urban')">
+                        <i class="fas fa-city"></i>
+                        <h4>Urban Survival</h4>
+                        <p>City-specific emergency procedures</p>
+                    </div>
+                </div>
+
+                <div class="guides-accordion" id="guidesAccordion">
+                    <!-- Guides will be populated by JavaScript based on category -->
+                </div>
+                
+                <!-- Downloadable Resources -->
+                <div class="downloadable-resources">
+                    <h3><i class="fas fa-download"></i> Downloadable Emergency Resources</h3>
+                    <div class="resources-grid">
+                        <div class="resource-card" onclick="downloadResource('family-plan')">
+                            <i class="fas fa-file-pdf"></i>
+                            <h4>Family Emergency Plan Template</h4>
+                            <p>Printable PDF template for creating your family emergency plan</p>
+                            <div class="resource-info">
+                                <span><i class="fas fa-file"></i> PDF</span>
+                                <span><i class="fas fa-download"></i> 2.4 MB</span>
+                            </div>
+                        </div>
+                        <div class="resource-card" onclick="downloadResource('supply-checklist')">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h4>Emergency Supply Checklist</h4>
+                            <p>Comprehensive checklist for building your emergency kit</p>
+                            <div class="resource-info">
+                                <span><i class="fas fa-file"></i> PDF/Excel</span>
+                                <span><i class="fas fa-download"></i> 1.8 MB</span>
+                            </div>
+                        </div>
+                        <div class="resource-card" onclick="downloadResource('contact-cards')">
+                            <i class="fas fa-address-card"></i>
+                            <h4>Emergency Contact Cards</h4>
+                            <p>Printable contact cards for family members</p>
+                            <div class="resource-info">
+                                <span><i class="fas fa-file"></i> PDF</span>
+                                <span><i class="fas fa-download"></i> 1.2 MB</span>
+                            </div>
+                        </div>
+                        <div class="resource-card" onclick="downloadResource('evacuation-map')">
+                            <i class="fas fa-map"></i>
+                            <h4>Evacuation Route Planner</h4>
+                            <p>Customizable map for planning evacuation routes</p>
+                            <div class="resource-info">
+                                <span><i class="fas fa-file"></i> PDF</span>
+                                <span><i class="fas fa-download"></i> 3.1 MB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Training Videos -->
+                <div class="training-videos">
+                    <h3><i class="fas fa-video"></i> Emergency Training Videos</h3>
+                    <div class="videos-grid">
+                        <div class="video-card" onclick="playTrainingVideo('cpr')">
+                            <div class="video-thumbnail">
+                                <i class="fas fa-play-circle"></i>
+                                <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8dcc6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="CPR Training">
+                            </div>
+                            <div class="video-info">
+                                <h4>CPR & First Aid Basics</h4>
+                                <p>Learn life-saving techniques for emergencies</p>
+                                <div class="video-meta">
+                                    <span><i class="fas fa-clock"></i> 12:45</span>
+                                    <span><i class="fas fa-eye"></i> 24k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-card" onclick="playTrainingVideo('fire')">
+                            <div class="video-thumbnail">
+                                <i class="fas fa-play-circle"></i>
+                                <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Fire Safety">
+                            </div>
+                            <div class="video-info">
+                                <h4>Fire Safety & Evacuation</h4>
+                                <p>Proper procedures for fire emergencies</p>
+                                <div class="video-meta">
+                                    <span><i class="fas fa-clock"></i> 8:30</span>
+                                    <span><i class="fas fa-eye"></i> 18k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-card" onclick="playTrainingVideo('earthquake')">
+                            <div class="video-thumbnail">
+                                <i class="fas fa-play-circle"></i>
+                                <img src="https://images.unsplash.com/photo-1506252374453-ef5237291d5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Earthquake Safety">
+                            </div>
+                            <div class="video-info">
+                                <h4>Earthquake Preparedness</h4>
+                                <p>What to do before, during, and after</p>
+                                <div class="video-meta">
+                                    <span><i class="fas fa-clock"></i> 15:20</span>
+                                    <span><i class="fas fa-eye"></i> 32k views</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="content-section" id="contact" aria-labelledby="contactTitle">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#smallLogoGrad4)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad4)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>SAFER TOMORROWS</h3>
+                        <p>Emergency Support Center</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()" aria-label="Return to main menu">
+                    <i class="fas fa-arrow-left"></i> Back to Safety Hub
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title" id="contactTitle">Emergency Support & Contact</h2>
+                    <p class="section-subtitle">Immediate Assistance and Safety Consultation</p>
+                </div>
+
+                <!-- Emergency Status Panel -->
+                <div class="emergency-status-panel">
+                    <div class="status-header">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Emergency Status Dashboard</h3>
+                        <div class="status-indicator active">
+                            <div class="indicator-dot"></div>
+                            <span>SYSTEMS OPERATIONAL</span>
+                        </div>
+                    </div>
+                    <div class="status-grid">
+                        <div class="status-item online">
+                            <i class="fas fa-comments"></i>
+                            <div class="status-info">
+                                <h4>Live Support Chat</h4>
+                                <p>Available 24/7 for emergencies</p>
+                                <button class="status-btn" onclick="startLiveChat()">Start Chat</button>
+                            </div>
+                        </div>
+                        <div class="status-item online">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="status-info">
+                                <h4>Emergency Hotline</h4>
+                                <p>Immediate assistance available</p>
+                                <button class="status-btn" onclick="callEmergencyHotline()">Call Now</button>
+                            </div>
+                        </div>
+                        <div class="status-item maintenance">
+                            <i class="fas fa-user-md"></i>
+                            <div class="status-info">
+                                <h4>Medical Consultation</h4>
+                                <p>Virtual doctor available (9AM-9PM)</p>
+                                <button class="status-btn" onclick="requestMedicalConsult()">Request Consult</button>
+                            </div>
+                        </div>
+                        <div class="status-item online">
+                            <i class="fas fa-hands-helping"></i>
+                            <div class="status-info">
+                                <h4>Community Support</h4>
+                                <p>Local volunteers ready to assist</p>
+                                <button class="status-btn" onclick="requestCommunityHelp()">Request Help</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-form">
+                        <h3><i class="fas fa-envelope"></i> Send Emergency Message</h3>
+                        <p>For urgent safety inquiries and assistance requests</p>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName"><i class="fas fa-user"></i> Your Name *</label>
+                                <input type="text" id="contactName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail"><i class="fas fa-envelope"></i> Email Address *</label>
+                                <input type="email" id="contactEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone"><i class="fas fa-phone"></i> Phone Number *</label>
+                                <input type="tel" id="contactPhone" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="urgencyLevel"><i class="fas fa-exclamation-circle"></i> Urgency Level</label>
+                                <select id="urgencyLevel">
+                                    <option>Informational Inquiry</option>
+                                    <option>Non-Urgent Question</option>
+                                    <option>Urgent Safety Concern</option>
+                                    <option>Emergency Assistance Needed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage"><i class="fas fa-comment"></i> Message *</label>
+                                <textarea id="contactMessage" placeholder="Describe your emergency or safety concern..." rows="5" required></textarea>
+                            </div>
+                            <div class="form-options">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" required>
+                                    <span>I understand this is for emergency/safety purposes only</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox">
+                                    <span>Subscribe to safety updates and tips</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Send Emergency Message
+                            </button>
+                            <p class="response-time">
+                                <i class="fas fa-clock"></i> Average response time: <strong>Under 15 minutes</strong> for emergency messages
+                            </p>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item priority">
+                            <div class="contact-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Emergency Hotline</h4>
+                                <p class="contact-number">09774263218</p>
+                                <p class="contact-note">Available 24/7 for immediate assistance</p>
+                                <button class="contact-action" onclick="callEmergencyHotline()">
+                                    <i class="fas fa-phone"></i> Call Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email Support</h4>
+                                <p class="contact-email">joshuared1234567@gmail.com</p>
+                                <p class="contact-note">Response within 2 hours for urgent matters</p>
+                                <button class="contact-action" onclick="composeEmail()">
+                                    <i class="fas fa-envelope"></i> Compose Email
+                                </button>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Support Hours</h4>
+                                <p class="contact-hours">24/7 Emergency Assistance Available</p>
+                                <p class="contact-note">Live chat: 24/7 | Phone: 24/7 | Email: 24/7</p>
+                                <button class="contact-action" onclick="checkSupportAvailability()">
+                                    <i class="fas fa-info-circle"></i> Check Availability
+                                </button>
+                            </div>
+                        </div>
+                        <div class="emergency-contacts">
+                            <h4><i class="fas fa-address-book"></i> Essential Emergency Numbers</h4>
+                            <div class="emergency-list">
+                                <div class="emergency-item" onclick="dialNumber('911')">
+                                    <i class="fas fa-ambulance"></i>
+                                    <div>
+                                        <h5>National Emergency</h5>
+                                        <p>911</p>
+                                    </div>
+                                    <button class="dial-btn" aria-label="Dial 911">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </div>
+                                <div class="emergency-item" onclick="dialNumber('911')">
+                                    <i class="fas fa-fire"></i>
+                                    <div>
+                                        <h5>Fire Department</h5>
+                                        <p>911</p>
+                                    </div>
+                                    <button class="dial-btn" aria-label="Dial Fire Department">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </div>
+                                <div class="emergency-item" onclick="dialNumber('911')">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <h5>Medical Emergency</h5>
+                                        <p>911</p>
+                                    </div>
+                                    <button class="dial-btn" aria-label="Dial Medical Emergency">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </div>
+                                <div class="emergency-item" onclick="dialNumber('911')">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <div>
+                                        <h5>Police</h5>
+                                        <p>911</p>
+                                    </div>
+                                    <button class="dial-btn" aria-label="Dial Police">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="emergency-actions">
+                                <button class="emergency-action-btn" onclick="saveEmergencyContacts()">
+                                    <i class="fas fa-download"></i> Save All Contacts
+                                </button>
+                                <button class="emergency-action-btn" onclick="printEmergencyCard()">
+                                    <i class="fas fa-print"></i> Print Emergency Card
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Community Support Section -->
+                <div class="community-support">
+                    <h3><i class="fas fa-users"></i> Community Support Network</h3>
+                    <div class="community-grid">
+                        <div class="community-card">
+                            <i class="fas fa-hands-helping"></i>
+                            <h4>Local Volunteers</h4>
+                            <p>Connect with trained volunteers in your area for immediate assistance</p>
+                            <button class="community-btn" onclick="findLocalVolunteers()">Find Volunteers</button>
+                        </div>
+                        <div class="community-card">
+                            <i class="fas fa-home"></i>
+                            <h4>Emergency Shelter</h4>
+                            <p>Locate nearest emergency shelters and evacuation centers</p>
+                            <button class="community-btn" onclick="findShelters()">Find Shelters</button>
+                        </div>
+                        <div class="community-card">
+                            <i class="fas fa-comments"></i>
+                            <h4>Support Groups</h4>
+                            <p>Join online support groups for disaster survivors</p>
+                            <button class="community-btn" onclick="joinSupportGroup()">Join Group</button>
+                        </div>
+                        <div class="community-card">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Resource Sharing</h4>
+                            <p>Share or request emergency supplies with neighbors</p>
+                            <button class="community-btn" onclick="accessResourceSharing()">Access Platform</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+                    <div class="faq-accordion">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>What should I do if I'm trapped after an earthquake?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>If trapped after an earthquake:</p>
+                                <ol>
+                                    <li>Tap on a pipe or wall so rescuers can locate you</li>
+                                    <li>Use a whistle if you have one</li>
+                                    <li>Shout only as a last resort (shouting can cause you to inhale dust)</li>
+                                    <li>Cover your mouth with clothing to avoid dust inhalation</li>
+                                    <li>Stay calm and conserve energy</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>How can I purify water in an emergency?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Emergency water purification methods:</p>
+                                <ul>
+                                    <li><strong>Boiling:</strong> Roll boil for 1 minute (3 minutes at high altitude)</li>
+                                    <li><strong>Bleach:</strong> 8 drops of 6% unscented bleach per gallon, wait 30 minutes</li>
+                                    <li><strong>Water filters:</strong> Use portable filters with 0.2 micron pores</li>
+                                    <li><strong>Solar disinfection:</strong> 6 hours in clear plastic bottle in direct sunlight</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>What should be in my emergency car kit?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Essential car emergency kit items:</p>
+                                <ul>
+                                    <li>Jumper cables and basic tools</li>
+                                    <li>Flashlight with extra batteries</li>
+                                    <li>First aid kit and emergency blanket</li>
+                                    <li>Water and non-perishable snacks</li>
+                                    <li>Road flares or reflective triangles</li>
+                                    <li>Tire repair kit and portable air compressor</li>
+                                    <li>Local maps (in case GPS fails)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" id="mainFooter">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff2e2e"/>
+                                    <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50,10 L90,50 L50,90 L10,50 Z" fill="none" stroke="url(#footerLogoGrad)" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="8" fill="url(#footerLogoGrad)"/>
+                        </svg>
+                    </div>
+                    <div class="footer-brand-info">
+                        <p class="footer-tagline">Building Safer Tomorrows</p>
+                        <p class="footer-subtagline">Your Path to Disaster Awareness</p>
+                    </div>
+                </div>
+                
+                <p class="footer-abstract">A comprehensive platform designed to help individuals understand modern natural hazards and prepare effectively. Stay informed, stay ready, and build safer futures in an uncertain world with our interactive tools, real-time alerts, and expert resources.</p>
+                
+                <div class="footer-grid">
+                    <div class="footer-column">
+                        <h4><i class="fas fa-compass"></i> Quick Links</h4>
+                        <div class="footer-links">
+                            <a href="#awareness" class="footer-link"><i class="fas fa-chevron-right"></i> Hazard Intelligence</a>
+                            <a href="#preparation" class="footer-link"><i class="fas fa-chevron-right"></i> Preparedness System</a>
+                            <a href="#alerts" class="footer-link"><i class="fas fa-chevron-right"></i> Alert Center</a>
+                            <a href="#tools" class="footer-link"><i class="fas fa-chevron-right"></i> Emergency Tools</a>
+                            <a href="#guides" class="footer-link"><i class="fas fa-chevron-right"></i> Survival Guides</a>
+                            <a href="#contact" class="footer-link"><i class="fas fa-chevron-right"></i> Support Center</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4><i class="fas fa-shield-alt"></i> Safety Resources</h4>
+                        <div class="footer-links">
+                            <a href="#" class="footer-link" onclick="downloadSafetyBrochure()"><i class="fas fa-download"></i> Safety Brochures</a>
+                            <a href="#" class="footer-link" onclick="openTrainingPortal()"><i class="fas fa-graduation-cap"></i> Training Portal</a>
+                            <a href="#" class="footer-link" onclick="showMobileApp()"><i class="fas fa-mobile-alt"></i> Mobile App</a>
+                            <a href="#" class="footer-link" onclick="showPartners()"><i class="fas fa-handshake"></i> Safety Partners</a>
+                            <a href="#" class="footer-link" onclick="showResearch()"><i class="fas fa-flask"></i> Safety Research</a>
+                            <a href="#" class="footer-link" onclick="showVolunteer()"><i class="fas fa-hands-helping"></i> Volunteer Program</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4><i class="fas fa-newspaper"></i> Stay Connected</h4>
+                        <div class="footer-social">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                        <div class="newsletter-signup">
+                            <h5>Safety Newsletter</h5>
+                            <p>Get monthly safety tips and updates</p>
+                            <div class="newsletter-form">
+                                <input type="email" placeholder="Your email address">
+                                <button type="submit">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        <p class="copyright">© 2024 Safer Tomorrows Initiative. All safety information is for educational purposes. In emergencies, always follow official instructions from local authorities.</p>
+                        <div class="footer-legal">
+                            <a href="#" onclick="showPrivacyPolicy()">Privacy Policy</a>
+                            <a href="#" onclick="showTermsOfService()">Terms of Service</a>
+                            <a href="#" onclick="showDisclaimer()">Disclaimer</a>
+                            <a href="#" onclick="showAccessibility()">Accessibility Statement</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-credits">
+                        <p>Designed with <i class="fas fa-heart" style="color: var(--primary);"></i> for community safety</p>
+                        <p class="version">Version 3.2.1 | Last updated: December 2024</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Emergency Quick Guide Modal -->
+    <div class="modal" id="quickGuideModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-life-ring"></i> Emergency Quick Guide</h3>
+                <button class="modal-close" onclick="closeModal('quickGuideModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Quick guide content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Audio Player for Emergency Sounds -->
+    <audio id="emergencyAudio" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-warning-alarm-1006.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="main.js"></script>
+</body>
+</html>
